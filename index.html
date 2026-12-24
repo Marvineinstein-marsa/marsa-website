@@ -5,6 +5,7 @@
 
   const css = document.createElement('style');
   css.textContent = `
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap');
     :root{--amber:#e5243b;--amber2:#ffd166;--teal:#2ee58f;--deep:#0c2a22;--panel:#123328;--rim:#245442}
     body{--void:#071a16}
     .btn-primary,.nav-cta{color:#fff!important}
@@ -18,6 +19,29 @@
     .xmas-greeting{position:relative;z-index:1;margin-bottom:1rem;font:700 clamp(1.2rem,4vw,2rem) 'Space Grotesk',sans-serif;color:#ffd166;text-shadow:0 0 18px #e5243b}
     @media(max-width:600px){.marsa-wordmark::before,.marsa-wordmark::after{display:none}}
     @media(prefers-reduced-motion:reduce){#xmas-lights i{animation:none}}
+    .section-title,.marsa-wordmark,.nav-logo,.footer-logo,.xmas-greeting,.product-card h3{font-family:'Mountains of Christmas',cursive!important}
+    nav,nav.scrolled{background:rgba(122,12,32,.94);border-bottom:4px dashed #fff}
+    .nav-links a,.nav-logo,.nav-logo span{color:#fff}
+    .nav-cta{background:#0d6b45!important}
+    .mobile-menu{background:rgba(90,8,24,.98)}
+    .nav-logo::before{content:'🎅 '}
+    .marsa-wordmark{background-image:linear-gradient(135deg,#fff,#ffd166 50%,#ff3b4e)}
+    #about,#stats,#location{background:linear-gradient(#071a16,#0e3b2c)}
+    #products,#vision,#contact{background:linear-gradient(#5c0a1a,#2c060f)}
+    #products p,#vision p,#contact p{color:#ffe9ec}
+    .value-card,.product-card,.location-card,.contact-chip{border:2px solid #ffd166;border-radius:18px;box-shadow:0 0 0 4px rgba(255,255,255,.08),0 12px 28px #0005}
+    .value-card,.product-card,.location-card{border-top:12px solid #fff}
+    .section-title::before{content:'❄ ';color:#fff}.section-title::after{content:' ❄';color:#fff}
+    .section-title .accent,.section-title .teal{color:#ffd166}
+    .btn-primary,.btn-ghost,.contact-chip{border-radius:99px}
+    .btn-ghost{border:2px solid #2ee58f}
+    .divider{height:8px;background:repeating-linear-gradient(45deg,#e5243b 0 14px,#fff 14px 28px)}
+    .roadmap-dot-inner{background:none!important;box-shadow:none!important}
+    .roadmap-dot-inner::after{content:'⭐';position:absolute;left:-5px;top:-6px;font-size:22px}
+    footer{background:#7a0c20;border-top:8px solid #fff}
+    footer::before{content:'🎄⛄🎁🦌🛷🔔🎄';width:100%;text-align:center;font-size:2rem}
+    footer p,footer a,footer .footer-logo span{color:#fff}
+    .satellite{background:none;box-shadow:none}.satellite::after{content:'⭐';position:absolute;left:-6px;top:-8px}
   `;
   document.head.append(css);
 
@@ -36,6 +60,11 @@
     lights.append(bulb);
   }
   document.body.append(lights);
+
+  ['🎄','🎅','⛄','🌟'].forEach((icon, i) => {
+    const el = document.querySelectorAll('.value-icon')[i];
+    if (el) el.textContent = icon;
+  });
 
   if (still) return;
   const c = document.createElement('canvas');
