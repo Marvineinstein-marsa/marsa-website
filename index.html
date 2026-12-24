@@ -4,7 +4,135 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const css = document.createElement('style');
+  css.textContent = // MARSA Christmas theme. Switches itself off after 6 January 2027.
+(() => {
+  if (new Date() > new Date('2027-01-06T23:59:59+03:00')) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const css = document.createElement('style');
   css.textContent = `
+    @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap');
+    :root{--amber:#e5243b;--amber2:#ffd166;--teal:#2ee58f;--deep:#0c2a22;--panel:#123328;--rim:#245442}
+    body{--void:#071a16}
+    .btn-primary,.nav-cta{color:#fff!important}
+    .btn-primary:hover,.nav-cta:hover{color:#071a16!important}
+    #xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:98}
+    #xmas-lights{position:fixed;top:0;left:0;right:0;z-index:101;display:flex;justify-content:space-around;pointer-events:none;border-top:2px solid #245442}
+    #xmas-lights i{width:9px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:xmas-blink 1.4s infinite alternate}
+    @keyframes xmas-blink{to{opacity:.3;box-shadow:none}}
+    .marsa-wordmark::before{content:'🎄';position:absolute;right:100%;bottom:0;font-size:.6em;-webkit-text-fill-color:initial}
+    .marsa-wordmark::after{content:'🎁';position:absolute;left:100%;bottom:0;font-size:.6em;-webkit-text-fill-color:initial}
+    .xmas-greeting{position:relative;z-index:1;margin-bottom:1rem;font:700 clamp(1.2rem,4vw,2rem) 'Space Grotesk',sans-serif;color:#ffd166;text-shadow:0 0 18px #e5243b}
+    @media(max-width:600px){.marsa-wordmark::before,.marsa-wordmark::after{display:none}}
+    @media(prefers-reduced-motion:reduce){#xmas-lights i{animation:none}}
+    .section-title,.marsa-wordmark,.nav-logo,.footer-logo,.xmas-greeting,.product-card h3{font-family:'Mountains of Christmas',cursive!important}
+    nav,nav.scrolled{background:rgba(122,12,32,.94);border-bottom:4px dashed #fff}
+    .nav-links a,.nav-logo,.nav-logo span{color:#fff}
+    .nav-cta{background:#0d6b45!important}
+    .mobile-menu{background:rgba(90,8,24,.98)}
+    .nav-logo::before{content:'🎅 '}
+    .marsa-wordmark{background-image:linear-gradient(135deg,#fff,#ffd166 50%,#ff3b4e)}
+    #about,#stats,#location{background:linear-gradient(#071a16,#0e3b2c)}
+    #products,#vision,#contact{background:linear-gradient(#5c0a1a,#2c060f)}
+    #products p,#vision p,#contact p{color:#ffe9ec}
+    .value-card,.product-card,.location-card,.contact-chip{border:2px solid #ffd166;border-radius:18px;box-shadow:0 0 0 4px rgba(255,255,255,.08),0 12px 28px #0005}
+    .value-card,.product-card,.location-card{border-top:12px solid #fff}
+    .section-title::before{content:'❄ ';color:#fff}.section-title::after{content:' ❄';color:#fff}
+    .section-title .accent,.section-title .teal{color:#ffd166}
+    .btn-primary,.btn-ghost,.contact-chip{border-radius:99px}
+    .btn-ghost{border:2px solid #2ee58f}
+    .divider{height:8px;background:repeating-linear-gradient(45deg,#e5243b 0 14px,#fff 14px 28px)}
+    .roadmap-dot-inner{background:none!important;box-shadow:none!important}
+    .roadmap-dot-inner::after{content:'⭐';position:absolute;left:-5px;top:-6px;font-size:22px}
+    footer{background:#7a0c20;border-top:8px solid #fff}
+    footer::before{content:'🎄⛄🎁🦌🛷🔔🎄';width:100%;text-align:center;font-size:2rem}
+    footer p,footer a,footer .footer-logo span{color:#fff}
+    .satellite{background:none;box-shadow:none}.satellite::after{content:'⭐';position:absolute;left:-6px;top:-8px}
+  `;
+  document.head.append(css);
+
+  const hello = document.createElement('p');
+  hello.className = 'xmas-greeting';
+  hello.textContent = '✨ Merry Christmas & Happy New Year from MARSA ✨';
+  document.querySelector('.hero-eyebrow').before(hello);
+
+  const lights = document.createElement('div');
+  lights.id = 'xmas-lights';
+  const colours = ['#ff3b4e', '#ffd166', '#2ee58f', '#4cc3ff'];
+  for (let i = 0; i < 24; i++) {
+    const bulb = document.createElement('i');
+    bulb.style.setProperty('--c', colours[i % 4]);
+    bulb.style.animationDelay = (i % 4) * 0.35 + 's';
+    lights.append(bulb);
+  }
+  document.body.append(lights);
+
+  ['🎄','🎅','⛄','🌟'].forEach((icon, i) => {
+    const el = document.querySelectorAll('.value-icon')[i];
+    if (el) el.textContent = icon;
+  });
+
+  if (still) return;
+
+  // Christmas transitions
+  const fx = document.createElement('style');
+  fx.textContent = `
+    .xmas-door{position:fixed;top:0;bottom:0;width:51%;z-index:200;pointer-events:none;background:repeating-linear-gradient(90deg,#8f0f27 0 40px,#6b0a1d 40px 80px);border:0 solid #ffd166;animation:xmas-open 1.6s .5s cubic-bezier(.75,0,.2,1) forwards}
+    .xmas-door.l{left:0;border-right-width:6px;--to:-105%}.xmas-door.r{right:0;border-left-width:6px;--to:105%}
+    @keyframes xmas-open{to{transform:translateX(var(--to));visibility:hidden}}
+    .xmas-santa{position:fixed;left:0;top:13%;z-index:97;pointer-events:none;font-size:clamp(1.8rem,5vw,3.2rem);white-space:nowrap;animation:xmas-fly 14s 2s linear infinite;transform:translateX(-120%)}
+    @keyframes xmas-fly{0%{transform:translate(-120%,0)}20%{transform:translate(20vw,-30px)}40%{transform:translate(45vw,15px)}65%,100%{transform:translate(110vw,-40px)}}
+    .reveal{transform:translateY(60px) scale(.85) rotate(-3deg);transition:opacity .8s,transform .8s cubic-bezier(.2,1.5,.4,1),box-shadow .3s}
+    .reveal.visible{transform:none}
+    .product-card.visible:hover,.value-card.visible:hover{transform:translateY(-10px) rotate(1.5deg);box-shadow:0 0 30px #ffd16699}
+    .btn-primary{animation:xmas-glow 1.8s ease-in-out infinite alternate}
+    @keyframes xmas-glow{to{box-shadow:0 0 30px 6px #ffd166aa}}
+    .xmas-greeting{animation:xmas-pop 1s 1.8s cubic-bezier(.2,1.8,.4,1) both}
+    @keyframes xmas-pop{from{opacity:0;transform:scale(.3)}}
+    .xmas-spark{position:fixed;pointer-events:none;z-index:150;animation:xmas-burst .8s ease-out forwards}
+    @keyframes xmas-burst{to{transform:translate(var(--x),var(--y)) rotate(180deg);opacity:0}}
+  `;
+  document.head.append(fx);
+  const add = (cls, text = '') => {
+    const el = document.createElement('div');
+    el.className = cls; el.textContent = text;
+    el.setAttribute('aria-hidden', 'true');
+    document.body.append(el);
+    return el;
+  };
+  ['xmas-door l', 'xmas-door r'].forEach(n => { const d = add(n); d.onanimationend = () => d.remove(); });
+  add('xmas-santa', '🎁✨🛷🎅🦌🦌');
+  addEventListener('click', e => {
+    for (let i = 0; i < 8; i++) {
+      const p = add('xmas-spark', ['⭐', '❄️', '🎄', '✨'][i % 4]);
+      p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
+      p.style.setProperty('--x', Math.cos(i * 0.785) * 80 + 'px');
+      p.style.setProperty('--y', Math.sin(i * 0.785) * 80 + 'px');
+      p.onanimationend = () => p.remove();
+    }
+  });
+  const c = document.createElement('canvas');
+  c.id = 'xmas-snow';
+  document.body.append(c);
+  const x = c.getContext('2d');
+  const size = () => { c.width = innerWidth; c.height = innerHeight; };
+  size();
+  addEventListener('resize', size);
+  const flakes = Array.from({ length: innerWidth < 600 ? 60 : 140 }, () => ({
+    x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+    r: Math.random() * 2.6 + 1, s: Math.random() * 0.9 + 0.4, p: Math.random() * 6
+  }));
+  (function fall() {
+    x.clearRect(0, 0, c.width, c.height);
+    x.fillStyle = 'rgba(255,255,255,.85)';
+    for (const f of flakes) {
+      f.y += f.s; f.p += 0.015; f.x += Math.sin(f.p) * 0.4;
+      if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill();
+    }
+    requestAnimationFrame(fall);
+  })();
+})();
     @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap');
     :root{--amber:#e5243b;--amber2:#ffd166;--teal:#2ee58f;--deep:#0c2a22;--panel:#123328;--rim:#245442}
     body{--void:#071a16}
